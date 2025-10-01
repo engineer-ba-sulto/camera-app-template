@@ -1,50 +1,104 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report:
+- Version change: none → 1.0.0
+- Added sections: Core Principles, Governance
+- Principles added:
+  - Technology Stack
+  - File Length and Structure
+  - OOP First
+  - Single Responsibility Principle
+  - Modular Design
+  - Responsibility Separation Patterns
+  - Function and Class Size
+  - Naming and Readability
+  - Scalability Mindset
+  - Avoid God Classes
+  - Project Structure
+  - File Naming Conventions
+- Templates requiring updates:
+  - ✅ .specify/templates/plan-template.md
+  - ✅ .specify/templates/tasks-template.md
+  - ⚠ .specify/templates/spec-template.md (No update needed at this time)
+-->
+
+# Camera App Template Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Technology Stack
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+The project will use the following technologies: React Native, Expo, TypeScript, Expo Router, NativeWind, Bun, ESLint, Prettier, React Hook Form, Zod, and date-fns.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### II. File Length and Structure
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+No file should exceed 500 lines. If a file approaches 400 lines, it must be broken up immediately. Files should be kept small and logically grouped using folders and clear naming conventions.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### III. OOP First
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+All functionality, no matter how small, must be encapsulated within a dedicated class, struct, or protocol. The project will favor composition over inheritance, and all code must be designed for reusability.
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+### IV. Single Responsibility Principle
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+Every file, class, and function must have a single, well-defined responsibility. If any component has multiple responsibilities, it must be split.
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+### V. Modular Design
+
+Code should be modular, allowing components to be interchangeable, testable, and isolated. Components should be reusable across different screens or even projects. Tight coupling between components must be minimized through dependency injection or protocols.
+
+### VI. Responsibility Separation Patterns
+
+Logic will be separated according to the following directory structure:
+
+- UI logic: `hooks/`
+- Business logic: `utils/`
+- State management: `providers/`
+- Screen display: `app/` (Expo Router file-based routing)
+  Views and business logic must never be mixed directly.
+
+### VII. Function and Class Size
+
+Functions should be kept under 30-40 lines. Classes exceeding 200 lines should be evaluated for splitting into smaller, more manageable helper classes.
+
+### VIII. Naming and Readability
+
+All class, method, and variable names must be descriptive and clearly reveal their intention. Vague names such as `data`, `info`, `helper`, or `temp` are forbidden.
+
+### IX. Scalability Mindset
+
+All code must be written with scalability in mind, as if another developer will be responsible for scaling it. Extension points, such as protocol conformance and dependency injection, should be included from the beginning.
+
+### X. Avoid God Classes
+
+Single files or classes that hold excessive functionality (e.g., massive Screen, Hook, or Utils files) are not allowed. Logic must be split across the defined project structure (`app/`, `hooks/`, `utils/`, `providers/`, etc.).
+
+### XI. Project Structure
+
+The project will adhere to the following directory structure:
+
+```
+src/
+├── app/                # Expo Router screens
+├── constants/          # Constants and configuration
+├── hooks/              # Custom hooks
+├── types/              # Type definitions
+├── utils/              # Business logic + external services
+├── components/         # UI components
+│   ├── liquid-glass/   # Example: Components for a specific feature
+│   ├── screens/        # Example: Components used only in specific screens
+│   └── ui/             # Example: Generic, reusable UI components
+└── providers/          # Custom providers
+```
+
+### XII. File Naming Conventions
+
+- **Components**: PascalCase + purpose suffix (e.g., `LoginScreen.tsx`, `UserProfile.tsx`)
+- **Hooks**: `use` + feature name + purpose (e.g., `useAuth.ts`, `useApi.ts`)
+- **Types**: feature name + purpose (e.g., `auth.ts`, `user.ts`)
+- **Utils**: feature name + purpose (e.g., `authUtils.ts`, `validation.ts`)
+- **Providers**: feature name + `Provider` (e.g., `AuthProvider.tsx`, `ThemeProvider.tsx`)
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This Constitution is the single source of truth for all development practices. Any amendments require thorough documentation, team approval, and a clear migration plan. All code reviews must verify compliance with these principles.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2025-10-01 | **Last Amended**: 2025-10-01
