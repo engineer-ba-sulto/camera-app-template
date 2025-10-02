@@ -1,80 +1,96 @@
-# Camera App Template
+# AI Camera App Template
 
-AI画像分析機能を持つReact Nativeカメラアプリのテンプレートです。
+これは、撮影または選択した画像を AI で分析する機能を持つ、React Native (Expo) 製のモバイルアプリケーションテンプレートです。
+
+## 主な機能
+
+- **カメラ撮影**: `expo-camera` を利用したリアルタイムカメラ機能
+- **画像選択**: デバイスのライブラリから画像を選択
+- **AI による画像分析**: Vercel AI SDK を経由して、マルチモーダル AI モデルが画像を分析し、説明を生成します
+
+## 技術スタック
+
+- React Native / Expo
+- TypeScript
+- Expo Router
+- Vercel AI SDK
+- NativeWind (for Tailwind CSS)
+- Zod (for validation)
 
 ## セットアップ
 
-### 1. 依存関係のインストール
+1.  **リポジトリをクローン:**
+
+    ```bash
+    git clone <repository-url>
+    cd camera-app-template
+    ```
+
+2.  **依存関係をインストール:**
+
+    ```bash
+    bun install
+    ```
+
+3.  **環境変数を設定:**
+    `.env.example` をコピーして `.env` ファイルを作成し、お使いの AI サービスの API キーを設定してください。
+    ```.env
+    OPENAI_API_KEY="sk-..."
+    # ANTHROPIC_API_KEY="sk-..."
+    # GOOGLE_GENERATIVE_AI_API_KEY="..."
+    ```
+
+## 実行方法
 
 ```bash
-npm install
+# 開発サーバーを起動
+bun start
+
+# 起動後、表示されるメニューに従って操作
+# 'i' -> iOS シミュレータで開く
+# 'a' -> Android エミュレータで開く
 ```
 
-### 2. 環境変数の設定
+## プロジェクト構造
 
-#### 2.1 .envファイルの作成
+このプロジェクトは `src` ディレクトリベースの構造を採用しています：
 
-プロジェクトのルートディレクトリで、`.env.example`をコピーして`.env`ファイルを作成します：
-
-```bash
-cp .env.example .env
+```
+src/
+├── app/                    # Expo Router による画面定義
+│   ├── _layout.tsx        # ルートレイアウト
+│   ├── (tabs)/            # タブナビゲーション
+│   └── analyze-image+api.ts # API エンドポイント
+├── components/            # 再利用可能なコンポーネント
+│   ├── ui/               # UI コンポーネント
+│   └── useColorScheme.ts # カラースキーム管理
+├── hooks/                # カスタムフック
+│   └── useImageAnalysis.ts # 画像分析フック
+├── types/                # TypeScript 型定義
+│   └── index.ts
+├── utils/                # ユーティリティ関数
+│   └── aiService.ts      # AI サービス連携
+└── constants/            # 定数定義
+    └── Colors.ts
 ```
 
-#### 2.2 OpenAI API キーの設定
+## 動作確認
 
-`.env`ファイルを開き、実際のOpenAI APIキーを設定します：
+アプリケーションがシミュレータで正常に起動したら、以下の手順で基本的な機能を確認できます：
 
-```env
-OPENAI_API_KEY="your-actual-openai-api-key-here"
-```
+### シナリオ 1: 写真を撮影して分析する
 
-**注意**:
+1. 画面下部にあるシャッターボタンをタップ
+2. 撮影された写真がプレビューとして表示される
+3. 自動的に AI による分析が開始され、「分析中...」のようなインジケーターが表示される
+4. AI が生成した画像の説明が画面に表示される
 
-- `.env`ファイルは機密情報を含むため、Gitにコミットされません
-- 実際のAPIキーは`.env`ファイルにのみ記述し、`.env.example`にはプレースホルダーのみを記述してください
+### シナリオ 2: ライブラリから写真を選択して分析する
 
-#### 2.3 オプション設定
-
-必要に応じて、以下のオプション設定も行えます：
-
-```env
-# OpenAI Organization ID（組織固有のAPIキーを使用する場合）
-OPENAI_ORG_ID="your-org-id-here"
-
-# カスタムOpenAI API Base URL（カスタムエンドポイントを使用する場合）
-OPENAI_API_BASE_URL="https://your-custom-endpoint.com/v1"
-```
-
-### 3. アプリの起動
-
-```bash
-# 開発サーバーの起動
-npm start
-
-# iOSシミュレーターで起動
-npm run ios
-
-# Androidエミュレーターで起動
-npm run android
-
-# Webブラウザで起動
-npm run web
-```
-
-## 環境変数の使用方法
-
-アプリケーション内で環境変数を使用する場合は、`src/types/env.ts`で定義された型安全な関数を使用してください：
-
-```typescript
-import { getOpenAIConfig, validateEnv } from "@/types/env";
-
-// 環境変数の検証
-validateEnv();
-
-// OpenAI設定の取得
-const config = getOpenAIConfig();
-console.log(config.apiKey); // 型安全にAPIキーにアクセス
-```
+1. 画面の隅にあるライブラリアイコンをタップ
+2. デバイスのフォトライブラリが開き、画像を選択
+3. 選択された写真がプレビューとして表示される
+4. 自動的に AI による分析が開始され、結果が表示される
 
 ## トラブルシューティング
 
@@ -86,20 +102,9 @@ console.log(config.apiKey); // 型安全にAPIキーにアクセス
 
 ### APIキーが無効な場合
 
-1. OpenAIのダッシュボードでAPIキーが有効であることを確認
+1. 使用するAIサービスのダッシュボードでAPIキーが有効であることを確認
 2. APIキーに適切な権限が設定されていることを確認
 3. 使用量制限に達していないことを確認
-
-## 開発
-
-このプロジェクトは以下の技術スタックを使用しています：
-
-- React Native (Expo)
-- TypeScript
-- NativeWind (Tailwind CSS)
-- OpenAI API
-- Expo Camera
-- Expo Image Picker
 
 ## ライセンス
 
