@@ -4,32 +4,30 @@
 
 ## 1. API ルートディレクトリとファイルの作成
 
-Expo Router の規約に従い、`src/app/api/` ディレクトリを作成し、その中に `analyze-image.ts` ファイルを作成します。
+[Expo Router API Routes](https://docs.expo.dev/router/reference/api-routes/) の規約に従い、`src/app/` ディレクトリに `analyze-image+api.ts` ファイルを作成します。
 
 ```
 src/
 └── app/
-    └── api/
-        └── analyze-image.ts
+    └── analyze-image+api.ts
 ```
+
+**重要**: Expo Routerでは、API Routesは `+api.ts` 拡張子を使用し、`app/` ディレクトリに直接配置します。
 
 ## 2. API エンドポイントの実装
 
-`contracts/openapi.yaml` と `data-model.md` に基づいて、`/api/analyze-image` の POST エンドポイントを実装します。
+`contracts/openapi.yaml` と `data-model.md` に基づいて、`/analyze-image` の POST エンドポイントを実装します。
 
-**`src/app/api/analyze-image.ts`**
+**`src/app/analyze-image+api.ts`**
 
 ```typescript
 import { streamText } from "ai";
-import { getOpenAIModel } from "../../../utils/aiService";
-import { ImageAnalysisRequestSchema } from "../../../types";
+import { getOpenAIModel } from "../utils/aiService";
+import { ImageAnalysisRequestSchema } from "../types";
 
-// APIルートのエッジランタイムを有効化
-export const runtime = "edge";
-
-export async function POST(req: Request) {
+export async function POST(request: Request) {
   try {
-    const formData = await req.formData();
+    const formData = await request.formData();
     const image = formData.get("image") as string;
     const prompt = formData.get("prompt") as string;
 
@@ -70,3 +68,55 @@ export async function POST(req: Request) {
   }
 }
 ```
+
+## 3. Expo Router の設定
+
+### 3.1 app.json の設定
+
+API Routesを使用するために、`app.json` でサーバー出力を有効化する必要があります：
+
+```json
+{
+  "web": {
+    "output": "server"
+  }
+}
+```
+
+### 3.2 開発サーバーの起動
+
+```bash
+npx expo start
+```
+
+### 3.3 エンドポイントのテスト
+
+```bash
+curl -X POST http://localhost:8081/analyze-image \
+  -F "image=data:image/jpeg;base64,/9j/4AAQSkZJRgABAQ..." \
+  -F "prompt=この画像に写っているものを説明してください。"
+```
+
+## 4. セキュリティの考慮事項
+
+Expo Router API Routesは以下のセキュリティ機能を提供します：
+
+- **サンドボックス環境**: ルートハンドラーはクライアントコードから分離された環境で実行
+- **環境変数の保護**: サーバーサイドでのみアクセス可能な環境変数
+- **シークレットの保護**: `+api.ts` ファイル内のシークレットはクライアントバンドルに含まれない
+
+## 5. デプロイメント
+
+### 5.1 本番用エクスポート
+
+```bash
+npx expo export --platform web
+```
+
+### 5.2 EAS Hosting でのデプロイ
+
+```bash
+npx eas build --platform web
+```
+
+詳細なデプロイメント手順は [Expo Router API Routes ドキュメント](https://docs.expo.dev/router/reference/api-routes/) を参照してください。

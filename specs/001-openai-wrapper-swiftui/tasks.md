@@ -25,9 +25,9 @@
 - **T006: [バックエンド] AI サービスクライアントの実装**
   - **ファイル:** `src/utils/aiService.ts`
   - **内容:** Vercel AI SDK を使用して AI モデル（例: OpenAI）と通信するラッパークラスまたは関数を作成します。環境変数から API キーを安全に読み込む処理を含みます。
-- **T007: [バックエンド] 画像分析 API エンドポイントの実装**
-  - **ファイル:** `src/api/analyze-image.ts`
-  - **内容:** `contracts/openapi.yaml` に基づいて、`/api/analyze-image` の POST エンドポイントを実装します。リクエストから画像とプロンプトをパースし、`aiService` を呼び出して、結果をストリーミングで返します。
+- **T007: [X] [バックエンド] 画像分析 API エンドポイントの実装**
+  - **ファイル:** `src/app/analyze-image+api.ts`
+  - **内容:** `contracts/openapi.yaml` に基づいて、`/analyze-image` の POST エンドポイントを実装します。リクエストから画像とプロンプトをパースし、`aiService` を呼び出して、結果をストリーミングで返します。
 
 ## フェーズ 3: フロントエンド (UI とロジック) の実装
 
