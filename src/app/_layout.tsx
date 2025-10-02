@@ -7,7 +7,7 @@ import { Stack } from "expo-router";
 import "react-native-reanimated";
 import "../../global.css";
 
-import { useColorScheme } from "@/components/useColorScheme";
+import { useColorScheme } from "@/hooks/useColorScheme";
 
 export default function RootLayout() {
   const colorScheme = useColorScheme();
