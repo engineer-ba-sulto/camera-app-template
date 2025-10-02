@@ -1,6 +1,6 @@
 import { streamText } from "ai";
 import { ImageAnalysisRequestSchema } from "../../types";
-import { getGeminuModel } from "../../utils/aiService";
+import { getGeminiModel } from "../../utils/aiService";
 
 // FormData型の拡張
 declare global {
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const model = getGeminuModel();
+    const model = getGeminiModel("flash-lite");
 
     const result = await streamText({
       model,

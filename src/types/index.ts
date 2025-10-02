@@ -63,3 +63,5 @@ export interface AppState {
   analysisResult: string | null;
   selectedImage: ImageSelectionResult | null;
 }
+
+export type GeminiModelType = "flash" | "flash-lite";
