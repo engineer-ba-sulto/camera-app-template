@@ -21,7 +21,6 @@ export default function SettingsScreen() {
     if (!result.canceled && result.assets[0].base64) {
       const base64Image = `data:image/jpeg;base64,${result.assets[0].base64}`;
       setImage(base64Image);
-      // 自動分析は停止し、ユーザーがボタンを押すまで待機
     }
   };
 
@@ -39,30 +38,21 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView className="flex-1 items-center justify-center bg-white">
       <Text className="text-xl font-bold text-gray-900">Library</Text>
-      <View className="flex-row justify-around flex-wrap mb-5 w-full gap-2.5">
-        <Button title="ライブラリから選択" onPress={pickImage} />
-        {image && (
-          <>
-            <Button
-              title="AI分析開始"
-              onPress={startAnalysis}
-              disabled={isLoading}
-            />
-            <Button title="画像をクリア" onPress={clearImage} />
-          </>
-        )}
-      </View>
-
-      {image && (
+      {image ? (
         <View className="items-center mb-5">
-          <Text className="text-base font-semibold mb-2.5 text-gray-800">
-            選択された画像:
-          </Text>
           <Image
             source={{ uri: image }}
-            className="w-48 h-48 rounded-lg border-2 border-gray-300"
+            className="aspect-video w-full rounded-lg border-2 border-gray-300"
           />
+          <Button
+            title="AI分析開始"
+            onPress={startAnalysis}
+            disabled={isLoading}
+          />
+          <Button title="画像をクリア" onPress={clearImage} />
         </View>
+      ) : (
+        <Button title="ライブラリから選択" onPress={pickImage} />
       )}
     </SafeAreaView>
   );
