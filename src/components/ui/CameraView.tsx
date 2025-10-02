@@ -54,7 +54,6 @@ export default function CameraComponent({
           base64: true,
           quality: 0.8,
         });
-        console.log("撮影した写真:", photo);
 
         // メディアライブラリの権限をチェック
         if (!mediaLibraryPermission?.granted) {
@@ -71,7 +70,6 @@ export default function CameraComponent({
         // 写真をフォトライブラリに保存
         const asset = await saveToLibraryAsync(photo.uri);
         Alert.alert("写真を保存しました", "フォトライブラリに保存されました");
-        console.log("保存されたアセット:", asset);
 
         // コールバックを呼び出してメイン画面に画像を渡す
         if (onPictureTaken && photo.base64) {
@@ -100,7 +98,6 @@ export default function CameraComponent({
           "画像を選択しました",
           `選択した画像: ${result.assets[0].uri}`
         );
-        console.log("選択した画像:", result.assets[0]);
 
         // コールバックを呼び出してメイン画面に画像を渡す
         if (onImagePicked) {

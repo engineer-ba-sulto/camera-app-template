@@ -17,8 +17,15 @@ export async function POST(request: Request) {
 
     // 必須フィールドのチェック
     if (!image || !prompt) {
+      const missingFields = [];
+      if (!image) missingFields.push("image");
+      if (!prompt) missingFields.push("prompt");
+
       return new Response(
-        JSON.stringify({ error: "Missing required fields: image and prompt" }),
+        JSON.stringify({
+          error: `Missing required fields: ${missingFields.join(", ")}`,
+          message: "画像とプロンプトの両方が必要です",
+        }),
         {
           status: 400,
           headers: { "Content-Type": "application/json" },
@@ -30,7 +37,11 @@ export async function POST(request: Request) {
     const validation = ImageAnalysisRequestSchema.safeParse({ image, prompt });
     if (!validation.success) {
       return new Response(
-        JSON.stringify({ error: validation.error.flatten() }),
+        JSON.stringify({
+          error: "Validation failed",
+          message: "リクエストデータの形式が正しくありません",
+          details: validation.error.flatten(),
+        }),
         {
           status: 400,
           headers: { "Content-Type": "application/json" },
@@ -55,10 +66,20 @@ export async function POST(request: Request) {
 
     return result.toTextStreamResponse();
   } catch (error) {
-    console.error(error);
-    return new Response(JSON.stringify({ error: "Internal Server Error" }), {
-      status: 500,
-      headers: { "Content-Type": "application/json" },
-    });
+    console.error("Image analysis API error:", error);
+    const errorMessage =
+      error instanceof Error ? error.message : "Unknown error occurred";
+
+    return new Response(
+      JSON.stringify({
+        error: "Internal Server Error",
+        message: "画像分析中にエラーが発生しました",
+        details: errorMessage,
+      }),
+      {
+        status: 500,
+        headers: { "Content-Type": "application/json" },
+      }
+    );
   }
 }

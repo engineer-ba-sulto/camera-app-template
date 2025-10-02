@@ -1,5 +1,50 @@
 import { useCallback, useState } from "react";
 
+// ストリーミングレスポンスを処理するヘルパー関数
+function processStreamingResponse(
+  reader: ReadableStreamDefaultReader<Uint8Array>
+): Promise<string> {
+  return new Promise(async (resolve, reject) => {
+    const decoder = new TextDecoder();
+    let analysisText = "";
+
+    try {
+      while (true) {
+        const { done, value } = await reader.read();
+        if (done) break;
+
+        const chunk = decoder.decode(value, { stream: true });
+        const lines = chunk.split("\n");
+
+        for (const line of lines) {
+          if (line.trim() === "") continue;
+
+          try {
+            // Vercel AI SDKのストリーミング形式をパース
+            if (line.startsWith("0:")) {
+              const jsonStr = line.substring(2);
+              const parsed = JSON.parse(jsonStr);
+              if (parsed && typeof parsed === "string") {
+                analysisText += parsed;
+              }
+            } else if (line.startsWith("{") && line.endsWith("}")) {
+              const parsed = JSON.parse(line);
+              if (parsed.type === "text" && parsed.value) {
+                analysisText += parsed.value;
+              }
+            }
+          } catch (parseError) {
+            // パースエラーは無視（部分的なチャンクの可能性）
+          }
+        }
+      }
+      resolve(analysisText);
+    } catch (error) {
+      reject(error);
+    }
+  });
+}
+
 export interface UseImageAnalysisReturn {
   analysis: string;
   isLoading: boolean;
@@ -32,7 +77,9 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
       if (!response.ok) {
         const errorData = await response.json();
         throw new Error(
-          errorData.error || `HTTP error! status: ${response.status}`
+          errorData.message ||
+            errorData.error ||
+            `HTTP error! status: ${response.status}`
         );
       }
 
@@ -42,44 +89,8 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
 
       // ストリーミングレスポンスを処理
       const reader = response.body.getReader();
-      const decoder = new TextDecoder();
-
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        const chunk = decoder.decode(value, { stream: true });
-
-        // Vercel AI SDKのストリーミング形式をパース
-        // 通常は "0:" で始まるJSON形式のチャンクが送信される
-        const lines = chunk.split("\n");
-
-        for (const line of lines) {
-          if (line.trim() === "") continue;
-
-          try {
-            // "0:" プレフィックスを除去してJSONをパース
-            if (line.startsWith("0:")) {
-              const jsonStr = line.substring(2);
-              const parsed = JSON.parse(jsonStr);
-
-              // テキストチャンクの場合、分析結果に追加
-              if (parsed && typeof parsed === "string") {
-                setAnalysis((prev) => prev + parsed);
-              }
-            } else if (line.startsWith("{") && line.endsWith("}")) {
-              // 直接JSONオブジェクトの場合
-              const parsed = JSON.parse(line);
-              if (parsed.type === "text" && parsed.value) {
-                setAnalysis((prev) => prev + parsed.value);
-              }
-            }
-          } catch (parseError) {
-            // パースエラーは無視（部分的なチャンクの可能性）
-            console.warn("Failed to parse chunk:", line, parseError);
-          }
-        }
-      }
+      const analysisText = await processStreamingResponse(reader);
+      setAnalysis(analysisText);
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred.";
