@@ -2,14 +2,7 @@ import CameraComponent from "@/components/ui/CameraView";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
-import {
-  Button,
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  View,
-} from "react-native";
+import { Button, Image, ScrollView, Text, View } from "react-native";
 
 export default function MainScreen() {
   const [image, setImage] = useState<string | null>(null);
@@ -54,17 +47,19 @@ export default function MainScreen() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.title}>AI Camera App</Text>
+    <View className="flex-1 p-5 bg-gray-100">
+      <Text className="text-2xl font-bold text-center mb-5 text-gray-800">
+        AI Camera App
+      </Text>
 
-      <View style={styles.cameraContainer}>
+      <View className="h-72 w-full mb-5 rounded-lg overflow-hidden">
         <CameraComponent
           onPictureTaken={handlePictureTaken}
           onImagePicked={handleImagePicked}
         />
       </View>
 
-      <View style={styles.buttonContainer}>
+      <View className="flex-row justify-around flex-wrap mb-5 w-full gap-2.5">
         <Button title="ライブラリから選択" onPress={pickImage} />
         {image && (
           <>
@@ -79,121 +74,45 @@ export default function MainScreen() {
       </View>
 
       {image && (
-        <View style={styles.imageContainer}>
-          <Text style={styles.imageLabel}>選択された画像:</Text>
-          <Image source={{ uri: image }} style={styles.previewImage} />
+        <View className="items-center mb-5">
+          <Text className="text-base font-semibold mb-2.5 text-gray-800">
+            選択された画像:
+          </Text>
+          <Image
+            source={{ uri: image }}
+            className="w-48 h-48 rounded-lg border-2 border-gray-300"
+          />
         </View>
       )}
 
       {isLoading && (
-        <View style={styles.statusContainer}>
-          <Text style={styles.loadingText}>分析中...</Text>
+        <View className="p-4 mb-5 rounded-lg bg-white w-full">
+          <Text className="text-base text-center text-primary font-medium">
+            分析中...
+          </Text>
         </View>
       )}
 
       {error && (
-        <View style={styles.statusContainer}>
-          <Text style={styles.errorText}>エラー: {error}</Text>
+        <View className="p-4 mb-5 rounded-lg bg-white w-full">
+          <Text className="text-base text-center text-error font-medium">
+            エラー: {error}
+          </Text>
         </View>
       )}
 
       {analysis && (
-        <View style={styles.analysisContainer}>
-          <Text style={styles.analysisLabel}>AI分析結果:</Text>
-          <ScrollView style={styles.analysisScrollView}>
-            <Text style={styles.analysisText}>{analysis}</Text>
+        <View className="flex-1 w-full">
+          <Text className="text-lg font-semibold mb-2.5 text-gray-800">
+            AI分析結果:
+          </Text>
+          <ScrollView className="flex-1 bg-white rounded-lg p-4 border border-gray-300">
+            <Text className="text-base leading-6 text-gray-800">
+              {analysis}
+            </Text>
           </ScrollView>
         </View>
       )}
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    padding: 20,
-    backgroundColor: "#f5f5f5",
-  },
-  title: {
-    fontSize: 24,
-    fontWeight: "bold",
-    textAlign: "center",
-    marginBottom: 20,
-    color: "#333",
-  },
-  cameraContainer: {
-    height: 300,
-    width: "100%",
-    marginBottom: 20,
-    borderRadius: 10,
-    overflow: "hidden",
-  },
-  buttonContainer: {
-    flexDirection: "row",
-    justifyContent: "space-around",
-    flexWrap: "wrap",
-    marginBottom: 20,
-    width: "100%",
-    gap: 10,
-  },
-  imageContainer: {
-    alignItems: "center",
-    marginBottom: 20,
-  },
-  imageLabel: {
-    fontSize: 16,
-    fontWeight: "600",
-    marginBottom: 10,
-    color: "#333",
-  },
-  previewImage: {
-    width: 200,
-    height: 200,
-    borderRadius: 10,
-    borderWidth: 2,
-    borderColor: "#ddd",
-  },
-  statusContainer: {
-    padding: 15,
-    marginBottom: 20,
-    borderRadius: 8,
-    backgroundColor: "#fff",
-    width: "100%",
-  },
-  loadingText: {
-    fontSize: 16,
-    textAlign: "center",
-    color: "#007AFF",
-    fontWeight: "500",
-  },
-  errorText: {
-    fontSize: 16,
-    textAlign: "center",
-    color: "#FF3B30",
-    fontWeight: "500",
-  },
-  analysisContainer: {
-    flex: 1,
-    width: "100%",
-  },
-  analysisLabel: {
-    fontSize: 18,
-    fontWeight: "600",
-    marginBottom: 10,
-    color: "#333",
-  },
-  analysisScrollView: {
-    flex: 1,
-    backgroundColor: "#fff",
-    borderRadius: 10,
-    padding: 15,
-    borderWidth: 1,
-    borderColor: "#ddd",
-  },
-  analysisText: {
-    fontSize: 16,
-    lineHeight: 24,
-    color: "#333",
-  },
-});

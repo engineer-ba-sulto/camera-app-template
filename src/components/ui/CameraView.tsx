@@ -2,14 +2,7 @@ import { CameraView, useCameraPermissions } from "expo-camera";
 import * as ImagePicker from "expo-image-picker";
 import { saveToLibraryAsync, usePermissions } from "expo-media-library";
 import { useRef, useState } from "react";
-import {
-  Alert,
-  Button,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Alert, Button, Text, TouchableOpacity, View } from "react-native";
 
 interface CameraComponentProps {
   onPictureTaken?: (imageUri: string) => void;
@@ -34,8 +27,8 @@ export default function CameraComponent({
   if (!permission.granted) {
     // Camera permissions are not granted yet.
     return (
-      <View style={styles.container}>
-        <Text style={styles.permissionText}>
+      <View className="flex-1 justify-center">
+        <Text className="text-center mb-5 text-base text-gray-800">
           We need your permission to show the camera
         </Text>
         <Button onPress={requestPermission} title="grant permission" />
@@ -112,88 +105,31 @@ export default function CameraComponent({
   }
 
   return (
-    <View style={styles.container}>
-      <CameraView ref={cameraRef} style={styles.camera} facing={facing}>
-        <View style={styles.buttonContainer}>
+    <View className="flex-1 justify-center">
+      <CameraView ref={cameraRef} className="flex-1" facing={facing}>
+        <View className="flex-1 flex-row bg-transparent m-16 justify-between items-end">
           <TouchableOpacity
-            style={styles.libraryButton}
+            className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
             onPress={pickImageFromLibrary}
           >
-            <Text style={styles.buttonText}>📷</Text>
-          </TouchableOpacity>
-
-          <TouchableOpacity style={styles.shutterButton} onPress={takePicture}>
-            <View style={styles.shutterButtonInner} />
+            <Text className="text-2xl text-white">📷</Text>
           </TouchableOpacity>
 
           <TouchableOpacity
-            style={styles.flipButton}
+            className="w-20 h-20 rounded-full bg-white justify-center items-center border-4 border-white/50"
+            onPress={takePicture}
+          >
+            <View className="w-16 h-16 rounded-full bg-white" />
+          </TouchableOpacity>
+
+          <TouchableOpacity
+            className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
             onPress={toggleCameraFacing}
           >
-            <Text style={styles.buttonText}>🔄</Text>
+            <Text className="text-2xl text-white">🔄</Text>
           </TouchableOpacity>
         </View>
       </CameraView>
     </View>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    justifyContent: "center",
-  },
-  camera: {
-    flex: 1,
-  },
-  buttonContainer: {
-    flex: 1,
-    flexDirection: "row",
-    backgroundColor: "transparent",
-    margin: 64,
-    justifyContent: "space-between",
-    alignItems: "flex-end",
-  },
-  libraryButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  shutterButton: {
-    width: 80,
-    height: 80,
-    borderRadius: 40,
-    backgroundColor: "white",
-    justifyContent: "center",
-    alignItems: "center",
-    borderWidth: 4,
-    borderColor: "rgba(255, 255, 255, 0.5)",
-  },
-  shutterButtonInner: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: "white",
-  },
-  flipButton: {
-    width: 60,
-    height: 60,
-    borderRadius: 30,
-    backgroundColor: "rgba(255, 255, 255, 0.3)",
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  buttonText: {
-    fontSize: 24,
-    color: "white",
-  },
-  permissionText: {
-    textAlign: "center",
-    marginBottom: 20,
-    fontSize: 16,
-    color: "#333",
-  },
-});
