@@ -1,6 +1,6 @@
 import { streamText } from "ai";
-import { ImageAnalysisRequestSchema } from "../types";
-import { getGeminuModel } from "../utils/aiService";
+import { ImageAnalysisRequestSchema } from "../../types";
+import { getGeminuModel } from "../../utils/aiService";
 
 // FormData型の拡張
 declare global {

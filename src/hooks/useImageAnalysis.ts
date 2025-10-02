@@ -50,7 +50,7 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
       formData.append("image", image);
       formData.append("prompt", prompt);
 
-      const response = await fetch("/analyze-image", {
+      const response = await fetch("/api/analyze-image", {
         method: "POST",
         body: formData,
       });
