@@ -7,7 +7,7 @@
 - **T001: [X] [セットアップ] Expo プロジェクトの初期化**
   - **ファイル:** `package.json`, `app.json`
   - **内容:** `bun create-expo-app .` を実行し、必要なライブラリ (Expo Router, NativeWind) を含む基本的な Expo プロジェクトをセットアップします。TypeScript テンプレートを使用します。
-- **T002: [セットアップ] 依存関係のインストール**
+- **T002: [X] [セットアップ] 依存関係のインストール**
   - **ファイル:** `package.json`
   - **内容:** `expo-camera`, `expo-image-picker`, `ai`, `zod` などの必要な npm パッケージを `bun install` でインストールします。
 - **T003: [セットアップ] NativeWind の設定**
