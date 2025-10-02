@@ -1,8 +1,8 @@
 import CameraComponent from "@/components/ui/CameraView";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
-import * as ImagePicker from "expo-image-picker";
 import { useState } from "react";
 import { Button, Image, ScrollView, Text, View } from "react-native";
+import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function MainScreen() {
   const [image, setImage] = useState<string | null>(null);
@@ -19,22 +19,6 @@ export default function MainScreen() {
     // 自動分析は停止し、ユーザーがボタンを押すまで待機
   };
 
-  const pickImage = async () => {
-    let result = await ImagePicker.launchImageLibraryAsync({
-      mediaTypes: ImagePicker.MediaTypeOptions.Images,
-      allowsEditing: true,
-      aspect: [4, 3],
-      quality: 1,
-      base64: true,
-    });
-
-    if (!result.canceled && result.assets[0].base64) {
-      const base64Image = `data:image/jpeg;base64,${result.assets[0].base64}`;
-      setImage(base64Image);
-      // 自動分析は停止し、ユーザーがボタンを押すまで待機
-    }
-  };
-
   const startAnalysis = () => {
     if (image) {
       analyzeImage(image, "この画像について説明してください。");
@@ -47,7 +31,7 @@ export default function MainScreen() {
   };
 
   return (
-    <View className="flex-1 p-5 bg-gray-100">
+    <SafeAreaView className="flex-1 p-5 bg-gray-100">
       <Text className="text-2xl font-bold text-center mb-5 text-gray-800">
         AI Camera App
       </Text>
@@ -60,7 +44,6 @@ export default function MainScreen() {
       </View>
 
       <View className="flex-row justify-around flex-wrap mb-5 w-full gap-2.5">
-        <Button title="ライブラリから選択" onPress={pickImage} />
         {image && (
           <>
             <Button
@@ -113,6 +96,6 @@ export default function MainScreen() {
           </ScrollView>
         </View>
       )}
-    </View>
+    </SafeAreaView>
   );
 }
