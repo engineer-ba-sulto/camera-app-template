@@ -11,7 +11,15 @@ import {
   View,
 } from "react-native";
 
-export default function CameraComponent() {
+interface CameraComponentProps {
+  onPictureTaken?: (imageUri: string) => void;
+  onImagePicked?: (imageUri: string) => void;
+}
+
+export default function CameraComponent({
+  onPictureTaken,
+  onImagePicked,
+}: CameraComponentProps) {
   const [facing, setFacing] = useState<"front" | "back">("back");
   const [permission, requestPermission] = useCameraPermissions();
   const [mediaLibraryPermission, requestMediaLibraryPermission] =
@@ -42,7 +50,10 @@ export default function CameraComponent() {
   async function takePicture() {
     if (cameraRef.current) {
       try {
-        const photo = await cameraRef.current.takePictureAsync();
+        const photo = await cameraRef.current.takePictureAsync({
+          base64: true,
+          quality: 0.8,
+        });
         console.log("撮影した写真:", photo);
 
         // メディアライブラリの権限をチェック
@@ -61,6 +72,12 @@ export default function CameraComponent() {
         const asset = await saveToLibraryAsync(photo.uri);
         Alert.alert("写真を保存しました", "フォトライブラリに保存されました");
         console.log("保存されたアセット:", asset);
+
+        // コールバックを呼び出してメイン画面に画像を渡す
+        if (onPictureTaken && photo.base64) {
+          const base64Image = `data:image/jpeg;base64,${photo.base64}`;
+          onPictureTaken(base64Image);
+        }
       } catch (error) {
         Alert.alert("エラー", "写真の撮影または保存に失敗しました");
         console.error("写真撮影・保存エラー:", error);
@@ -75,14 +92,21 @@ export default function CameraComponent() {
         allowsEditing: true,
         aspect: [4, 3],
         quality: 1,
+        base64: true,
       });
 
-      if (!result.canceled) {
+      if (!result.canceled && result.assets[0].base64) {
         Alert.alert(
           "画像を選択しました",
           `選択した画像: ${result.assets[0].uri}`
         );
         console.log("選択した画像:", result.assets[0]);
+
+        // コールバックを呼び出してメイン画面に画像を渡す
+        if (onImagePicked) {
+          const base64Image = `data:image/jpeg;base64,${result.assets[0].base64}`;
+          onImagePicked(base64Image);
+        }
       }
     } catch (error) {
       Alert.alert("エラー", "画像の選択に失敗しました");
