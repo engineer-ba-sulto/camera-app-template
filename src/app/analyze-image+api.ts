@@ -1,6 +1,6 @@
 import { streamText } from "ai";
 import { ImageAnalysisRequestSchema } from "../types";
-import { getOpenAIModel } from "../utils/aiService";
+import { getGeminuModel } from "../utils/aiService";
 
 // FormData型の拡張
 declare global {
@@ -49,7 +49,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const model = getOpenAIModel();
+    const model = getGeminuModel();
 
     const result = await streamText({
       model,
@@ -64,7 +64,24 @@ export async function POST(request: Request) {
       ],
     });
 
-    return result.toTextStreamResponse();
+    // ストリーミングではなく、完全なテキストを収集して返す
+    let fullText = "";
+    for await (const chunk of result.textStream) {
+      fullText += chunk;
+    }
+
+    return new Response(
+      JSON.stringify({
+        analysis: fullText,
+        success: true,
+      }),
+      {
+        headers: {
+          "Content-Type": "application/json",
+          "Cache-Control": "no-cache",
+        },
+      }
+    );
   } catch (error) {
     console.error("Image analysis API error:", error);
     const errorMessage =

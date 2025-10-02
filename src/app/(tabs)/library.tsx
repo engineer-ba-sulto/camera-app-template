@@ -1,7 +1,7 @@
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
-import { Button, Image, Text, View } from "react-native";
+import { Button, Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function SettingsScreen() {
@@ -50,6 +50,34 @@ export default function SettingsScreen() {
             disabled={isLoading}
           />
           <Button title="画像をクリア" onPress={clearImage} />
+          {isLoading && (
+            <View className="p-4 mb-5 rounded-lg bg-white w-full">
+              <Text className="text-base text-center text-primary font-medium">
+                分析中...
+              </Text>
+            </View>
+					)}
+					
+          {error && (
+            <View className="p-4 mb-5 rounded-lg bg-white w-full">
+              <Text className="text-base text-center text-error font-medium">
+                エラー: {error}
+              </Text>
+            </View>
+          )}
+          
+					{analysis && (
+            <View className="flex-1 w-full">
+              <Text className="text-lg font-semibold mb-2.5 text-gray-800">
+                AI分析結果:
+              </Text>
+              <ScrollView className="flex-1 bg-white rounded-lg p-4 border border-gray-300">
+                <Text className="text-base leading-6 text-gray-800">
+                  {analysis}
+                </Text>
+              </ScrollView>
+            </View>
+          )}
         </View>
       ) : (
         <Button title="ライブラリから選択" onPress={pickImage} />

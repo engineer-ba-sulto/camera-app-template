@@ -14,5 +14,8 @@ export const getOpenAIModel = () => {
 };
 
 export const getGeminuModel = () => {
+  if (!process.env.GEMINI_API_KEY) {
+    throw new Error("GEMINI_API_KEY environment variable is not set");
+  }
   return gemini("gemini-2.5-flash");
 };

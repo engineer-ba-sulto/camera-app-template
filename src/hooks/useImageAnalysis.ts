@@ -13,33 +13,14 @@ function processStreamingResponse(
         const { done, value } = await reader.read();
         if (done) break;
 
+        if (!value) continue;
+
         const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split("\n");
-
-        for (const line of lines) {
-          if (line.trim() === "") continue;
-
-          try {
-            // Vercel AI SDKのストリーミング形式をパース
-            if (line.startsWith("0:")) {
-              const jsonStr = line.substring(2);
-              const parsed = JSON.parse(jsonStr);
-              if (parsed && typeof parsed === "string") {
-                analysisText += parsed;
-              }
-            } else if (line.startsWith("{") && line.endsWith("}")) {
-              const parsed = JSON.parse(line);
-              if (parsed.type === "text" && parsed.value) {
-                analysisText += parsed.value;
-              }
-            }
-          } catch (parseError) {
-            // パースエラーは無視（部分的なチャンクの可能性）
-          }
-        }
+        analysisText += chunk;
       }
       resolve(analysisText);
     } catch (error) {
+      console.error("Stream processing error:", error);
       reject(error);
     }
   });
@@ -69,7 +50,7 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
       formData.append("image", image);
       formData.append("prompt", prompt);
 
-      const response = await fetch("/api/analyze-image", {
+      const response = await fetch("/analyze-image", {
         method: "POST",
         body: formData,
       });
@@ -83,14 +64,39 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
         );
       }
 
-      if (!response.body) {
-        throw new Error("Response body is empty.");
-      }
+      // Content-Typeをチェックしてストリーミングレスポンスかどうかを判定
+      const contentType = response.headers.get("content-type");
 
-      // ストリーミングレスポンスを処理
-      const reader = response.body.getReader();
-      const analysisText = await processStreamingResponse(reader);
-      setAnalysis(analysisText);
+      if (contentType && contentType.includes("application/json")) {
+        // JSONレスポンスの場合
+        const jsonData = await response.json();
+
+        if (jsonData.success && jsonData.analysis) {
+          // 成功レスポンス
+          setAnalysis(jsonData.analysis);
+        } else {
+          // エラーレスポンス
+          throw new Error(
+            jsonData.message || jsonData.error || "Unknown error occurred"
+          );
+        }
+      } else {
+        // その他の形式のレスポンス（ストリーミングなど）
+        if (!response.body) {
+          throw new Error("Response body is empty.");
+        }
+
+        // ストリーミングレスポンスを処理
+        try {
+          const reader = response.body.getReader();
+          const analysisText = await processStreamingResponse(reader);
+          setAnalysis(analysisText);
+        } catch (streamError) {
+          throw new Error(
+            `ストリーミングレスポンスの処理中にエラーが発生しました: ${streamError instanceof Error ? streamError.message : "Unknown error"}`
+          );
+        }
+      }
     } catch (err) {
       const errorMessage =
         err instanceof Error ? err.message : "An unknown error occurred.";
