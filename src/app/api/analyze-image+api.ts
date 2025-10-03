@@ -1,4 +1,4 @@
-import { streamText } from "ai";
+import { generateText } from "ai";
 import { ImageAnalysisRequestSchema } from "../../types";
 import { getGeminiModel } from "../../utils/aiService";
 
@@ -44,7 +44,7 @@ export async function POST(request: Request) {
 
     const model = getGeminiModel("flash-lite");
 
-    const result = await streamText({
+    const result = await generateText({
       model,
       messages: [
         {
@@ -57,15 +57,9 @@ export async function POST(request: Request) {
       ],
     });
 
-    // ストリーミングではなく、完全なテキストを収集して返す
-    let fullText = "";
-    for await (const chunk of result.textStream) {
-      fullText += chunk;
-    }
-
     return new Response(
       JSON.stringify({
-        analysis: fullText,
+        analysis: result.text,
         success: true,
       }),
       {
