@@ -36,8 +36,21 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 items-center bg-white">
+    <View className="flex-1">
       {image ? (
+        <SafeAreaView className="flex-1 items-center">
+          <ScrollView>
+            <Image
+              source={{ uri: image }}
+              className="aspect-square w-full rounded-lg border-2 border-gray-300"
+            />
+            <Button
+              title="AI分析開始"
+              onPress={startAnalysis}
+              disabled={isLoading}
+            />
+            <Button title="画像をクリア" onPress={clearImage} />
+            <IsLoadingSec isLoading={isLoading} />
         <ScrollView>
           <Image
             source={{ uri: image }}
@@ -73,6 +86,7 @@ export default function SettingsScreen() {
             </View>
           )}
         </ScrollView>
+        </SafeAreaView>
       ) : (
         <View className="flex-1 items-center justify-center">
           <Text className="text-center mb-5 text-base text-gray-800">
@@ -81,6 +95,6 @@ export default function SettingsScreen() {
           <Button title="ライブラリから選択" onPress={pickImage} />
         </View>
       )}
-    </SafeAreaView>
+    </View>
   );
 }

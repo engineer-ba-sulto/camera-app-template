@@ -1,7 +1,7 @@
 import CameraComponent from "@/components/ui/CameraView";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import { useState } from "react";
-import { Button, Image, ScrollView, Text, View } from "react-native";
+import { Button, Image, ScrollView, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
 export default function MainScreen() {
@@ -31,16 +31,18 @@ export default function MainScreen() {
   };
 
   return (
-    <View className="flex-1 bg-gray-100">
+    <View className="flex-1">
       {!image ? (
-        <View className="flex-1">
-          <CameraComponent
-            onPictureTaken={handlePictureTaken}
-            onImagePicked={handleImagePicked}
-          />
-        </View>
+        <SafeAreaView className="flex-1 bg-black">
+          <View className="flex-1 pt-10 items-start justify-start">
+            <CameraComponent
+              onPictureTaken={handlePictureTaken}
+              onImagePicked={handleImagePicked}
+            />
+          </View>
+        </SafeAreaView>
       ) : (
-        <SafeAreaView className="flex-1 bg-gray-100">
+        <SafeAreaView className="flex-1">
           <ScrollView>
             <Image
               source={{ uri: image }}
