@@ -19,14 +19,12 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
     setAnalysis("");
 
     try {
-      // FormDataを作成してAPIに送信
-      const formData = new FormData();
-      formData.append("image", image);
-      formData.append("prompt", prompt);
-
       const response = await fetch("/api/analyze-image", {
         method: "POST",
-        body: formData,
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({ image, prompt }),
       });
 
       if (!response.ok) {
@@ -38,7 +36,6 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
         );
       }
 
-      // APIは常にJSONレスポンスを返す
       const jsonData = await response.json();
 
       if (jsonData.success && jsonData.analysis) {

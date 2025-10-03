@@ -1,33 +1,13 @@
+import { ImageAnalysisRequest, ImageAnalysisRequestSchema } from "@/types";
+import { getGeminiModel } from "@/utils/aiService";
 import { generateText } from "ai";
-import { ImageAnalysisRequestSchema } from "../../types";
-import { getGeminiModel } from "../../utils/aiService";
 
 export async function POST(request: Request) {
   try {
-    const formData = await request.formData();
-    const image = (formData as any).get("image") as string | null;
-    const prompt = (formData as any).get("prompt") as string | null;
-
-    // 必須フィールドのチェック
-    if (!image || !prompt) {
-      const missingFields = [];
-      if (!image) missingFields.push("image");
-      if (!prompt) missingFields.push("prompt");
-
-      return new Response(
-        JSON.stringify({
-          error: `Missing required fields: ${missingFields.join(", ")}`,
-          message: "画像とプロンプトの両方が必要です",
-        }),
-        {
-          status: 400,
-          headers: { "Content-Type": "application/json" },
-        }
-      );
-    }
+    const body: ImageAnalysisRequest = await request.json();
 
     // Zod を使ってリクエストデータをバリデーション
-    const validation = ImageAnalysisRequestSchema.safeParse({ image, prompt });
+    const validation = ImageAnalysisRequestSchema.safeParse(body);
     if (!validation.success) {
       return new Response(
         JSON.stringify({
