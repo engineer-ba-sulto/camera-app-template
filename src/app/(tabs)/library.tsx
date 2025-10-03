@@ -38,7 +38,7 @@ export default function SettingsScreen() {
   return (
     <SafeAreaView className="flex-1 items-center bg-white">
       {image ? (
-        <View className="items-center mb-5">
+        <ScrollView>
           <Image
             source={{ uri: image }}
             className="aspect-square w-full rounded-lg border-2 border-gray-300"
@@ -66,18 +66,13 @@ export default function SettingsScreen() {
           )}
 
           {analysis && (
-            <View className="flex-1 w-full">
-              <Text className="text-lg font-semibold mb-2.5 text-gray-800">
-                AI分析結果:
+            <View className="flex-1 w-full px-2">
+              <Text className="text-base leading-6 text-gray-800">
+                {analysis}
               </Text>
-              <ScrollView className="flex-1 bg-white rounded-lg p-4 border border-gray-300">
-                <Text className="text-base leading-6 text-gray-800">
-                  {analysis}
-                </Text>
-              </ScrollView>
             </View>
           )}
-        </View>
+        </ScrollView>
       ) : (
         <View className="flex-1 items-center justify-center">
           <Text className="text-center mb-5 text-base text-gray-800">
