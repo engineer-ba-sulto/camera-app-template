@@ -1,18 +1,13 @@
 import { CameraView, useCameraPermissions } from "expo-camera";
-import * as ImagePicker from "expo-image-picker";
 import { saveToLibraryAsync, usePermissions } from "expo-media-library";
 import { useRef, useState } from "react";
 import { Alert, Button, Text, TouchableOpacity, View } from "react-native";
 
-interface CameraComponentProps {
-  onPictureTaken?: (imageUri: string) => void;
-  onImagePicked?: (imageUri: string) => void;
-}
-
 export default function CameraComponent({
   onPictureTaken,
-  onImagePicked,
-}: CameraComponentProps) {
+}: {
+  onPictureTaken?: (imageUri: string) => void;
+}) {
   const [facing, setFacing] = useState<"front" | "back">("back");
   const [permission, requestPermission] = useCameraPermissions();
   const [mediaLibraryPermission, requestMediaLibraryPermission] =
@@ -71,34 +66,6 @@ export default function CameraComponent({
     }
   }
 
-  async function pickImageFromLibrary() {
-    try {
-      const result = await ImagePicker.launchImageLibraryAsync({
-        mediaTypes: ImagePicker.MediaTypeOptions.Images,
-        allowsEditing: true,
-        aspect: [4, 3],
-        quality: 1,
-        base64: true,
-      });
-
-      if (!result.canceled && result.assets[0].base64) {
-        Alert.alert(
-          "画像を選択しました",
-          `選択した画像: ${result.assets[0].uri}`
-        );
-
-        // コールバックを呼び出してメイン画面に画像を渡す
-        if (onImagePicked) {
-          const base64Image = `data:image/jpeg;base64,${result.assets[0].base64}`;
-          onImagePicked(base64Image);
-        }
-      }
-    } catch (error) {
-      Alert.alert("エラー", "画像の選択に失敗しました");
-      console.error("画像選択エラー:", error);
-    }
-  }
-
   return (
     <View className="flex-1 bg-black">
       {/* カメラビューのコンテナ */}
@@ -133,23 +100,23 @@ export default function CameraComponent({
         </View>
       </View>
 
-      {/* コントロールボタン */}
-      <View className="absolute bottom-20 left-0 right-0 p-8">
-        <View className="flex-row justify-between items-center">
-          <TouchableOpacity
-            className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
-            onPress={pickImageFromLibrary}
-          >
-            <Text className="text-2xl text-white">📷</Text>
-          </TouchableOpacity>
-
+      {/* シャッターボタン */}
+      <View className="absolute bottom-24 left-0 right-0 p-8">
+        <View className="flex justify-center items-center">
           <TouchableOpacity
             className="w-20 h-20 rounded-full bg-white justify-center items-center border-4 border-white/50"
             onPress={takePicture}
           >
-            <View className="w-16 h-16 rounded-full bg-white" />
+            <View className="w-16 h-16 rounded-full bg-white justify-center items-center">
+              <Text className="text-2xl text-white">📷</Text>
+            </View>
           </TouchableOpacity>
+        </View>
+      </View>
 
+      {/* カメラ切り替えボタン */}
+      <View className="absolute bottom-24 left-0 right-0 p-8">
+        <View className="flex justify-center items-end">
           <TouchableOpacity
             className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
             onPress={toggleCameraFacing}

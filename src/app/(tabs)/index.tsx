@@ -38,10 +38,7 @@ export default function MainScreen() {
       {!image ? (
         <SafeAreaView className="flex-1 bg-black">
           <View className="flex-1 pt-10 items-start justify-start">
-            <CameraComponent
-              onPictureTaken={handlePictureTaken}
-              onImagePicked={handleImagePicked}
-            />
+            <CameraComponent onPictureTaken={handlePictureTaken} />
           </View>
         </SafeAreaView>
       ) : (
