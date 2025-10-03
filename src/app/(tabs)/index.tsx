@@ -14,12 +14,6 @@ export default function MainScreen() {
 
   const handlePictureTaken = (base64Image: string) => {
     setImage(base64Image);
-    // 自動分析は停止し、ユーザーがボタンを押すまで待機
-  };
-
-  const handleImagePicked = (base64Image: string) => {
-    setImage(base64Image);
-    // 自動分析は停止し、ユーザーがボタンを押すまで待機
   };
 
   const startAnalysis = () => {
