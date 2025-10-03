@@ -30,11 +30,9 @@ export default function MainScreen() {
   return (
     <View className="flex-1">
       {!image ? (
-        <SafeAreaView className="flex-1 bg-black">
-          <View className="flex-1 pt-10 items-start justify-start">
-            <CameraComponent onPictureTaken={handlePictureTaken} />
-          </View>
-        </SafeAreaView>
+        <View className="flex-1 bg-black">
+          <CameraComponent onPictureTaken={handlePictureTaken} />
+        </View>
       ) : (
         <SafeAreaView className="flex-1">
           <ScrollView>
