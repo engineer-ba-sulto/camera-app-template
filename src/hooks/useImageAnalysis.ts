@@ -1,31 +1,5 @@
 import { useCallback, useState } from "react";
 
-// ストリーミングレスポンスを処理するヘルパー関数
-function processStreamingResponse(
-  reader: ReadableStreamDefaultReader<Uint8Array>
-): Promise<string> {
-  return new Promise(async (resolve, reject) => {
-    const decoder = new TextDecoder();
-    let analysisText = "";
-
-    try {
-      while (true) {
-        const { done, value } = await reader.read();
-        if (done) break;
-
-        if (!value) continue;
-
-        const chunk = decoder.decode(value, { stream: true });
-        analysisText += chunk;
-      }
-      resolve(analysisText);
-    } catch (error) {
-      console.error("Stream processing error:", error);
-      reject(error);
-    }
-  });
-}
-
 export interface UseImageAnalysisReturn {
   analysis: string;
   isLoading: boolean;
@@ -64,38 +38,15 @@ export function useImageAnalysis(): UseImageAnalysisReturn {
         );
       }
 
-      // Content-Typeをチェックしてストリーミングレスポンスかどうかを判定
-      const contentType = response.headers.get("content-type");
+      // APIは常にJSONレスポンスを返す
+      const jsonData = await response.json();
 
-      if (contentType && contentType.includes("application/json")) {
-        // JSONレスポンスの場合
-        const jsonData = await response.json();
-
-        if (jsonData.success && jsonData.analysis) {
-          // 成功レスポンス
-          setAnalysis(jsonData.analysis);
-        } else {
-          // エラーレスポンス
-          throw new Error(
-            jsonData.message || jsonData.error || "Unknown error occurred"
-          );
-        }
+      if (jsonData.success && jsonData.analysis) {
+        setAnalysis(jsonData.analysis);
       } else {
-        // その他の形式のレスポンス（ストリーミングなど）
-        if (!response.body) {
-          throw new Error("Response body is empty.");
-        }
-
-        // ストリーミングレスポンスを処理
-        try {
-          const reader = response.body.getReader();
-          const analysisText = await processStreamingResponse(reader);
-          setAnalysis(analysisText);
-        } catch (streamError) {
-          throw new Error(
-            `ストリーミングレスポンスの処理中にエラーが発生しました: ${streamError instanceof Error ? streamError.message : "Unknown error"}`
-          );
-        }
+        throw new Error(
+          jsonData.message || jsonData.error || "Unknown error occurred"
+        );
       }
     } catch (err) {
       const errorMessage =
