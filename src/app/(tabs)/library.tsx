@@ -79,7 +79,12 @@ export default function SettingsScreen() {
           )}
         </View>
       ) : (
-        <Button title="ライブラリから選択" onPress={pickImage} />
+        <View className="flex-1 items-center justify-center">
+          <Text className="text-center mb-5 text-base text-gray-800">
+            画像を選択するには下のボタンを押してください
+          </Text>
+          <Button title="ライブラリから選択" onPress={pickImage} />
+        </View>
       )}
     </SafeAreaView>
   );

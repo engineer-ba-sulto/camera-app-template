@@ -29,9 +29,9 @@ export default function CameraComponent({
     return (
       <View className="flex-1 justify-center">
         <Text className="text-center mb-5 text-base text-gray-800">
-          We need your permission to show the camera
+          カメラを表示するには権限が必要です
         </Text>
-        <Button onPress={requestPermission} title="grant permission" />
+        <Button onPress={requestPermission} title="権限を許可する" />
       </View>
     );
   }
