@@ -105,8 +105,8 @@ export default function CameraComponent({
   }
 
   return (
-    <View className="flex-1 justify-center">
-      <CameraView ref={cameraRef} className="flex-1" facing={facing}>
+    <View className="flex-1">
+      <CameraView ref={cameraRef} facing={facing} style={{ flex: 1 }}>
         <View className="flex-1 flex-row bg-transparent m-16 justify-between items-end">
           <TouchableOpacity
             className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
