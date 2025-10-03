@@ -2,13 +2,6 @@ import { streamText } from "ai";
 import { ImageAnalysisRequestSchema } from "../../types";
 import { getGeminiModel } from "../../utils/aiService";
 
-// FormData型の拡張
-declare global {
-  interface FormData {
-    get(name: string): string | File | null;
-  }
-}
-
 export async function POST(request: Request) {
   try {
     const formData = await request.formData();
@@ -40,7 +33,7 @@ export async function POST(request: Request) {
         JSON.stringify({
           error: "Validation failed",
           message: "リクエストデータの形式が正しくありません",
-          details: validation.error.flatten(),
+          details: validation.error,
         }),
         {
           status: 400,
