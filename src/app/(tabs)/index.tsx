@@ -1,4 +1,7 @@
+import AnalysisSec from "@/components/ui/AnalysisSection";
 import CameraComponent from "@/components/ui/CameraView";
+import ErrorSec from "@/components/ui/ErrorSection";
+import IsLoadingSec from "@/components/ui/IsLoadingSection";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import { useState } from "react";
 import { Button, Image, ScrollView, View } from "react-native";
@@ -54,29 +57,9 @@ export default function MainScreen() {
               disabled={isLoading}
             />
             <Button title="画像をクリア" onPress={clearImage} />
-            {isLoading && (
-              <View className="p-4 mb-5 rounded-lg bg-white w-full mx-5">
-                <Text className="text-base text-center text-primary font-medium">
-                  分析中...
-                </Text>
-              </View>
-            )}
-
-            {error && (
-              <View className="p-4 mb-5 rounded-lg bg-white w-full mx-5">
-                <Text className="text-base text-center text-error font-medium">
-                  エラー: {error}
-                </Text>
-              </View>
-            )}
-
-            {analysis && (
-              <View className="flex-1 w-full px-2">
-                <Text className="text-base leading-6 text-gray-800">
-                  {analysis}
-                </Text>
-              </View>
-            )}
+            <IsLoadingSec isLoading={isLoading} />
+            <ErrorSec error={error!} />
+            <AnalysisSec analysis={analysis} />
           </ScrollView>
         </SafeAreaView>
       )}

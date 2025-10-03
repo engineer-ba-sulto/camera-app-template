@@ -1,10 +1,13 @@
+import AnalysisSec from "@/components/ui/AnalysisSection";
+import ErrorSec from "@/components/ui/ErrorSection";
+import IsLoadingSec from "@/components/ui/IsLoadingSection";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
 import { Button, Image, ScrollView, Text, View } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
 
-export default function SettingsScreen() {
+export default function LibraryScreen() {
   const [image, setImage] = useState<string | null>(null);
   const { analysis, isLoading, error, analyzeImage, clearAnalysis } =
     useImageAnalysis();
@@ -51,41 +54,9 @@ export default function SettingsScreen() {
             />
             <Button title="画像をクリア" onPress={clearImage} />
             <IsLoadingSec isLoading={isLoading} />
-        <ScrollView>
-          <Image
-            source={{ uri: image }}
-            className="aspect-square w-full rounded-lg border-2 border-gray-300"
-          />
-          <Button
-            title="AI分析開始"
-            onPress={startAnalysis}
-            disabled={isLoading}
-          />
-          <Button title="画像をクリア" onPress={clearImage} />
-          {isLoading && (
-            <View className="p-4 mb-5 rounded-lg bg-white w-full">
-              <Text className="text-base text-center text-primary font-medium">
-                分析中...
-              </Text>
-            </View>
-          )}
-
-          {error && (
-            <View className="p-4 mb-5 rounded-lg bg-white w-full">
-              <Text className="text-base text-center text-error font-medium">
-                エラー: {error}
-              </Text>
-            </View>
-          )}
-
-          {analysis && (
-            <View className="flex-1 w-full px-2">
-              <Text className="text-base leading-6 text-gray-800">
-                {analysis}
-              </Text>
-            </View>
-          )}
-        </ScrollView>
+            <ErrorSec error={error!} />
+            <AnalysisSec analysis={analysis} />
+          </ScrollView>
         </SafeAreaView>
       ) : (
         <View className="flex-1 items-center justify-center">
