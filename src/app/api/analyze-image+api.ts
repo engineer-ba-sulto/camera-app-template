@@ -1,5 +1,6 @@
-import { ImageAnalysisRequest, ImageAnalysisRequestSchema } from "@/types";
+import { ImageAnalysisRequest } from "@/types";
 import { getGeminiModel } from "@/utils/aiService";
+import { imageAnalysisRequestSchema } from "@/zod";
 import { generateText } from "ai";
 
 export async function POST(request: Request) {
@@ -7,7 +8,7 @@ export async function POST(request: Request) {
     const body: ImageAnalysisRequest = await request.json();
 
     // Zod を使ってリクエストデータをバリデーション
-    const validation = ImageAnalysisRequestSchema.safeParse(body);
+    const validation = imageAnalysisRequestSchema.safeParse(body);
     if (!validation.success) {
       return new Response(
         JSON.stringify({
