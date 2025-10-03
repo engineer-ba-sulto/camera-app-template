@@ -6,10 +6,10 @@ export default function TabLayout() {
     <NativeTabs>
       <NativeTabs.Trigger name="index">
         <Label>Camera</Label>
-        <Icon sf="camera.fill" drawable="custom_android_drawable" />
+        <Icon sf="camera.fill" drawable="custom_camera_drawable" />
       </NativeTabs.Trigger>
       <NativeTabs.Trigger name="library">
-        <Icon sf="photo" drawable="custom_settings_drawable" />
+        <Icon sf="photo" drawable="custom_photo_drawable" />
         <Label>Library</Label>
       </NativeTabs.Trigger>
     </NativeTabs>
