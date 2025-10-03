@@ -42,9 +42,6 @@ export default function MainScreen() {
       ) : (
         <SafeAreaView className="flex-1 bg-gray-100">
           <ScrollView>
-            <Text className="text-2xl font-bold text-center mb-5 text-gray-800 p-5">
-              AI Camera App
-            </Text>
             <Image
               source={{ uri: image }}
               className="aspect-square w-full rounded-lg border-2 border-gray-300"

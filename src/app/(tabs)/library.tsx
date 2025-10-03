@@ -36,13 +36,12 @@ export default function SettingsScreen() {
   };
 
   return (
-    <SafeAreaView className="flex-1 items-center justify-center bg-white">
-      <Text className="text-xl font-bold text-gray-900">Library</Text>
+    <SafeAreaView className="flex-1 items-center bg-white">
       {image ? (
         <View className="items-center mb-5">
           <Image
             source={{ uri: image }}
-            className="aspect-video w-full rounded-lg border-2 border-gray-300"
+            className="aspect-square w-full rounded-lg border-2 border-gray-300"
           />
           <Button
             title="AI分析開始"
@@ -56,8 +55,8 @@ export default function SettingsScreen() {
                 分析中...
               </Text>
             </View>
-					)}
-					
+          )}
+
           {error && (
             <View className="p-4 mb-5 rounded-lg bg-white w-full">
               <Text className="text-base text-center text-error font-medium">
@@ -65,8 +64,8 @@ export default function SettingsScreen() {
               </Text>
             </View>
           )}
-          
-					{analysis && (
+
+          {analysis && (
             <View className="flex-1 w-full">
               <Text className="text-lg font-semibold mb-2.5 text-gray-800">
                 AI分析結果:
