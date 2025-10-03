@@ -19,12 +19,7 @@ export default function CameraComponent({
     usePermissions();
   const cameraRef = useRef<CameraView>(null);
 
-  if (!permission) {
-    // Camera permissions are still loading.
-    return <View />;
-  }
-
-  if (!permission.granted) {
+  if (!permission || !permission.granted) {
     // Camera permissions are not granted yet.
     return (
       <View className="flex-1 justify-center">
