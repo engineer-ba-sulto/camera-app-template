@@ -105,9 +105,42 @@ export default function CameraComponent({
   }
 
   return (
-    <View className="flex-1">
-      <CameraView ref={cameraRef} facing={facing} style={{ flex: 1 }}>
-        <View className="flex-1 flex-row bg-transparent m-16 justify-between items-end">
+    <View className="flex-1 bg-black">
+      {/* カメラビューのコンテナ */}
+      <View className="flex-1 justify-center items-center">
+        <View className="aspect-square w-full rounded-lg overflow-hidden">
+          <CameraView
+            ref={cameraRef}
+            facing={facing}
+            style={{ width: "100%", height: "100%" }}
+          />
+        </View>
+      </View>
+
+      {/* 枠線オーバーレイ */}
+      <View className="absolute inset-0 justify-center items-center pointer-events-none">
+        <View className="aspect-square w-full border-2 border-white/70 rounded-lg">
+          {/* 中央の十字線 */}
+          <View
+            className="absolute top-1/2 left-0 right-0 h-px bg-white/50"
+            style={{ transform: [{ translateY: -0.5 }] }}
+          />
+          <View
+            className="absolute left-1/2 top-0 bottom-0 w-px bg-white/50"
+            style={{ transform: [{ translateX: -0.5 }] }}
+          />
+
+          {/* 角のマーカー */}
+          <View className="absolute top-0 left-0 w-6 h-6 border-t-2 border-l-2 border-white/70" />
+          <View className="absolute top-0 right-0 w-6 h-6 border-t-2 border-r-2 border-white/70" />
+          <View className="absolute bottom-0 left-0 w-6 h-6 border-b-2 border-l-2 border-white/70" />
+          <View className="absolute bottom-0 right-0 w-6 h-6 border-b-2 border-r-2 border-white/70" />
+        </View>
+      </View>
+
+      {/* コントロールボタン */}
+      <View className="absolute bottom-0 left-0 right-0 p-8">
+        <View className="flex-row justify-between items-center">
           <TouchableOpacity
             className="w-16 h-16 rounded-full bg-white/30 justify-center items-center"
             onPress={pickImageFromLibrary}
@@ -129,7 +162,7 @@ export default function CameraComponent({
             <Text className="text-2xl text-white">🔄</Text>
           </TouchableOpacity>
         </View>
-      </CameraView>
+      </View>
     </View>
   );
 }
