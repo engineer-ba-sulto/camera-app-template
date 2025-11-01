@@ -1,5 +1,5 @@
 import { ImageAnalysisRequest } from "@/types";
-import { getGeminiModel } from "@/utils/aiService";
+import { getGeminiModel } from "@/lib/aiService";
 import { imageAnalysisRequestSchema } from "@/zod";
 import { generateText } from "ai";
 
