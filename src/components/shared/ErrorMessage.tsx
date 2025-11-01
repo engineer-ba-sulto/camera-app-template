@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-export function ErrorSection({ error }: { error: string }) {
+export default function ErrorMessage({ error }: { error: string }) {
   return (
     <>
       {error && (

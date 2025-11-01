@@ -1,6 +1,10 @@
 import { ActivityIndicator, View } from "react-native";
 
-export function IsLoadingSection({ isLoading }: { isLoading: boolean }) {
+export default function LoadingIndicator({
+  isLoading,
+}: {
+  isLoading: boolean;
+}) {
   return (
     <>
       {isLoading && (

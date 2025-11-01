@@ -1,6 +1,6 @@
-import { AnalysisSection } from "@/components/ui/AnalysisSection";
-import { ErrorSection } from "@/components/ui/ErrorSection";
-import { IsLoadingSection } from "@/components/ui/IsLoadingSection";
+import AnalysisResult from "@/components/camera/AnalysisResult";
+import ErrorMessage from "@/components/shared/ErrorMessage";
+import LoadingIndicator from "@/components/shared/LoadingIndicator";
 import { useImageAnalysis } from "@/hooks/useImageAnalysis";
 import * as ImagePicker from "expo-image-picker";
 import React, { useState } from "react";
@@ -53,9 +53,9 @@ export default function LibraryScreen() {
               disabled={isLoading}
             />
             <Button title="画像をクリア" onPress={clearImage} />
-            <IsLoadingSection isLoading={isLoading} />
-            <ErrorSection error={error!} />
-            <AnalysisSection analysis={analysis} />
+            <LoadingIndicator isLoading={isLoading} />
+            <ErrorMessage error={error!} />
+            <AnalysisResult analysis={analysis} />
           </ScrollView>
         </SafeAreaView>
       ) : (

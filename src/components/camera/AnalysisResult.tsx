@@ -1,6 +1,6 @@
 import { Text, View } from "react-native";
 
-export function AnalysisSection({ analysis }: { analysis: string }) {
+export default function AnalysisResult({ analysis }: { analysis: string }) {
   return (
     <>
       {analysis && (
