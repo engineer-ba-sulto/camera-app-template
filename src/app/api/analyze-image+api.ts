@@ -1,6 +1,6 @@
 import { ImageAnalysisRequest } from "@/types";
 import { getGeminiModel } from "@/lib/aiService";
-import { imageAnalysisRequestSchema } from "@/zod";
+import { imageAnalysisRequestSchema } from "@/zod/imageAnalysisRequest.schema";
 import { generateText } from "ai";
 
 export async function POST(request: Request) {

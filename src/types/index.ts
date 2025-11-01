@@ -1,4 +1,4 @@
-import { imageAnalysisRequestSchema } from "@/zod";
+import { imageAnalysisRequestSchema } from "@/zod/imageAnalysisRequest.schema";
 import { z } from "zod";
 
 // Zod スキーマから TypeScript の型を生成
